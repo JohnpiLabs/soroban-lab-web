@@ -16,10 +16,10 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="fixed left-0 right-0 top-6 z-50 flex justify-center">
+    <header className="fixed left-0 right-0 top-4 z-50 px-4 sm:top-6 sm:px-6">
       <nav
         aria-label="Primary navigation"
-        className={`flex h-16 w-[1120px] items-center justify-between rounded-full px-4 transition duration-300 ${
+        className={`mx-auto flex min-h-16 w-full max-w-6xl flex-wrap items-center justify-between gap-3 rounded-3xl px-4 py-3 transition duration-300 sm:rounded-full ${
           isScrolled
             ? "border border-white/15 bg-white/10 shadow-2xl shadow-slate-950/30 backdrop-blur-xl"
             : "border border-transparent bg-transparent"
@@ -32,7 +32,7 @@ export function Navbar() {
           <span className="text-base font-semibold tracking-tight text-white">Soroban Lab</span>
         </a>
 
-        <div className="flex items-center gap-8 text-sm font-medium text-slate-300">
+        <div className="order-3 flex w-full items-center justify-center gap-4 text-xs font-medium text-slate-300 sm:order-none sm:w-auto sm:gap-8 sm:text-sm">
           {navLinks.map((link) => (
             <a key={link} href={`#${link.toLowerCase()}`} className="transition hover:text-white">
               {link}
@@ -40,7 +40,7 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="hidden items-center gap-3 md:flex">
           <ButtonLink href="https://github.com" variant="ghost" target="_blank" rel="noreferrer">
             GitHub
           </ButtonLink>
