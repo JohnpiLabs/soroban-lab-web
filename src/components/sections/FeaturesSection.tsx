@@ -1,3 +1,4 @@
+import { SectionContainer } from "@/components/ui/SectionContainer";
 import { FeatureCard } from "@/components/ui/FeatureCard";
 
 const features = [
@@ -9,14 +10,14 @@ const features = [
 
 export function FeaturesSection() {
   return (
-    <section id="examples" className="px-8 py-24">
-      <div className="mx-auto w-[1120px]">
+    <section id="examples" className="py-20 sm:py-24">
+      <SectionContainer>
         <p className="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-200">Features</p>
-        <h2 className="mt-4 text-4xl font-semibold tracking-tight text-white">Everything needed for a sharper contract workflow.</h2>
-        <div className="mt-10 grid grid-cols-4 gap-5">
+        <h2 className="mt-4 max-w-4xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">Everything needed for a sharper contract workflow.</h2>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => <FeatureCard key={feature.title} {...feature} />)}
         </div>
-      </div>
+      </SectionContainer>
     </section>
   );
 }
